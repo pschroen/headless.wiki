@@ -2,7 +2,7 @@
 
 [https://headless.io/ip](https://headless.io/ip)
 
-A very simple script that returns the IP Address of the remote connection in `text/plain`.
+A very simple script that returns the IP address in `text/plain` of the remote connection.
 
 ```js
 /**
