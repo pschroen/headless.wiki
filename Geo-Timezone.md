@@ -1,0 +1,52 @@
+***
+
+[https://headless.io/timezone](https://headless.io/timezone)
+
+Returns the IANA Time Zone in `text/plain` of the remote connection's IP address. This script requires version **0.0.2** of the [maxmind-db-reader](https://www.npmjs.com/package/maxmind-db-reader) module.
+
+```sh
+curl -O -L http://geolite.maxmind.com/download/geoip/database/GeoLite2-City.mmdb.gz
+gunzip GeoLite2-City.mmdb.gz
+npm install maxmind-db-reader@0.0.2
+npm start
+```
+
+Note that this script will only return a result for a WAN IP address. If you're running the script from your LAN it will return an empty `200 text/plain`.
+
+```js
+/**
+ * Headless Geo Timezone.
+ *
+ * @author   Patrick Schroen <ps@ufotechnologies.com>
+ * @license  MIT Licensed
+ */
+
+/*jshint
+ strict:true, eqeqeq:true, newcap:false, multistr:true, expr:true,
+ loopfunc:true, shadow:true, node:true, phantom:true, indent:4
+*/
+
+var utils = require(shell.path+'/modules/utils'),
+    Script = utils.Script(module.id, 'Geo Timezone');
+
+// http://geolite.maxmind.com/download/geoip/database/GeoLite2-City.mmdb.gz
+var mmdbreader = require('maxmind-db-reader');
+
+/**
+ * Initialize.
+ *
+ * @param    {Probe} probe Instance
+ * @param    {undefined|initCallback} [callback]
+ */
+function init(probe, callback) {
+    "use strict";
+    var payload = probe.payload;
+    probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+payload.remoteAddress);
+    var cities = new mmdbreader(shell.path+'/GeoLite2-City.mmdb'),
+        geodata = cities.getGeoData(payload.remoteAddress);
+    callback(geodata ? geodata.location.time_zone : '', 'text/plain');
+}
+Script.prototype.init = init;
+
+module.exports = exports = new Script();
+```
