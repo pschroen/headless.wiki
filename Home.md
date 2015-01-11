@@ -2,7 +2,7 @@
 
 Headless is a web 3.0 framework for managing Internet connected devices and scripting anything you can imagine with JavaScript.
 
-## Links:
+## Links
 
 * [Website](https://headless.io/)
 
@@ -10,6 +10,11 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 
 ##### v0.1.x:
 
+* Documentation
+* QPKG
+* RPi image
+* Test scripts
+* Build scripts
 * Git commit interface
 * Search and replace interface
 * Improved browser and mobile support
