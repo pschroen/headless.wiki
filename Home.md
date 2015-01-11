@@ -1,0 +1,24 @@
+# Headless community wiki
+
+Headless is a web 3.0 framework for managing Internet connected devices and scripting anything you can imagine with JavaScript.
+
+## Links:
+
+* [Website](https://headless.io/)
+
+## Roadmap
+
+##### v0.1.x:
+
+* Git commit interface
+* Search and replace interface
+* Improved browser and mobile support
+
+##### v0.2.x:
+
+* WebRTC support
+* Multiple probes per user
+
+##### v0.3.x:
+
+* WebGL interface
