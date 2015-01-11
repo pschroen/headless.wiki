@@ -6,6 +6,7 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 
 * [Website](https://headless.io/)
 * [[Updating]]
+* [[Contributing]]
 * [[Changelog]]
 
 ## Roadmap
