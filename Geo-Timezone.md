@@ -27,7 +27,7 @@ Note that this script will only return a result for a WAN IP address. If you're 
 */
 
 var utils = require(shell.path+'/modules/utils'),
-    Script = utils.Script(module.id, 'Geo Timezone');
+    Script = utils.Script(module.id, "Geo Timezone");
 
 // http://geolite.maxmind.com/download/geoip/database/GeoLite2-City.mmdb.gz
 var mmdbreader = require('maxmind-db-reader');
@@ -42,7 +42,7 @@ function init(probe, callback) {
     "use strict";
     var payload = probe.payload;
     probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+payload.remoteAddress);
-    var cities = new mmdbreader(shell.path+'/GeoLite2-City.mmdb'),
+    var cities = new mmdbreader(shell.path+'/mmdb/GeoLite2-City.mmdb'),
         geodata = cities.getGeoData(payload.remoteAddress);
     callback(geodata ? geodata.location.time_zone : '', 'text/plain');
 }
@@ -50,3 +50,6 @@ Script.prototype.init = init;
 
 module.exports = exports = new Script();
 ```
+
+This product includes GeoLite2 data created by MaxMind, available from
+<a href="http://www.maxmind.com">http://www.maxmind.com</a>.
