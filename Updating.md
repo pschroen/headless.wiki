@@ -23,3 +23,24 @@ unzip -o stable.zip -x *config.js *shell/config.json
 cd headless-stable
 npm start
 ```
+
+
+### Updating automatically
+
+If you're using a start/stop script or starting on boot you can check if a newer stable version is available. The following technique is used for both the [QPKG](https://github.com/pschroen/headless/tree/qpkg) and [[PiHead]] releases.
+
+```sh
+UPGRADE=$(curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
+    node -pe "\
+    parseInt(JSON.parse(require('fs').readFileSync('/dev/stdin').toString()).version.replace(/\./g,''),10)>\
+    parseInt(JSON.parse(require('fs').readFileSync('package.json').toString()).version.replace(/\./g,''),10)\
+    ")
+if [ "$_UPGRADE" = "true" ]; then
+    echo "Upgrading to latest stable..."
+    curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
+    tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
+    rm stable.tar.gz
+    VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
+    echo "Upgrade to version $VERSION complete"
+fi
+```
