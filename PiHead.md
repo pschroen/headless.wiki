@@ -1,0 +1,117 @@
+***
+
+Below you'll find all the steps to build the [PiHead image](https://headless.io/). Many of these steps are useful for other platforms and devices as well. :)
+
+
+## Installation
+
+Download the [Raspbian image](http://www.raspberrypi.org/downloads/), and follow the [Raspberry Pi Documentation](http://www.raspberrypi.org/documentation/installation/installing-images/README.md) image installation guides.
+
+SSH into the RPi as `pi` and change to `root`. Change to your `i18n` locale, update and upgrade.
+
+```sh
+sudo su
+export LANGUAGE=en_CA.UTF-8
+export LANG=$LANGUAGE
+sed -i "s/^en_GB.UTF-8 UTF-8/# en_GB.UTF-8 UTF-8/" /etc/locale.gen
+sed -i "s/^# $LANG UTF-8/$LANG UTF-8/" /etc/locale.gen
+locale-gen
+echo LANG=$LANG > /etc/default/locale
+update-locale
+apt-get update
+apt-get -y upgrade
+```
+
+Install Node.js.
+
+```sh
+wget http://nodejs.org/dist/v0.10.28/node-v0.10.28-linux-arm-pi.tar.gz
+tar xvzf node-v0.10.28-linux-arm-pi.tar.gz
+mkdir -p /opt/node
+mv node-v0.10.28-linux-arm-pi/* /opt/node
+rm -Rf node-v0.10.28-linux-arm-pi*
+ln -sf /opt/node/bin/node /usr/bin/node
+ln -sf /opt/node/bin/npm /usr/bin/npm
+which node
+which npm
+node -v
+npm -v
+```
+
+Install PhantomJS.
+
+```sh
+mkdir -p /opt/phantomjs/bin
+wget https://github.com/piksel/phantomjs-raspberrypi/raw/master/bin/phantomjs -P /opt/phantomjs/bin/
+chmod +x /opt/phantomjs/bin/phantomjs
+ln -sf /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
+which phantomjs
+phantomjs -v
+```
+
+Cleanup. Clear history, exit `root` and drop back to the `pi` user.
+
+```sh
+apt-get clean
+apt-get autoremove
+cat /dev/null > ~/.bash_history && history -c && exit
+```
+
+Install Headless.
+
+```sh
+wget https://github.com/pschroen/headless/archive/stable.tar.gz
+tar xvzf stable.tar.gz
+rm stable.tar.gz
+cd headless-stable
+sed -i '/"phantomjs":/d' package.json
+npm install
+sudo npm install -g forever
+```
+
+On boot automatically set Time Zone, upgrade Headless if a newer stable version is available and run Headless forever. Add the following to `/etc/rc.local` before the final `exit 0`.
+
+```sh
+sudo nano /etc/rc.local
+```
+
+```sh
+# Headless
+if [ "$_IP" ]; then
+  echo "\nStarting Headless..."
+  _TZ=$(curl -s -L -k https://headless.io/timezone) || true
+  printf "Setting Time Zone to %s\n" "$_TZ"
+  echo "$_TZ" > /etc/timezone
+  dpkg-reconfigure -f noninteractive tzdata
+  cd /home/pi/headless-stable
+  _UPGRADE=$(curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
+    node -pe "\
+    parseInt(JSON.parse(require('fs').readFileSync('/dev/stdin').toString()).version.replace(/\./g,''),10)>\
+    parseInt(JSON.parse(require('fs').readFileSync('package.json').toString()).version.replace(/\./g,''),10)\
+    ")
+  if [ "$_UPGRADE" = "true" ]; then
+    echo "Upgrading to latest stable..."
+    curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
+    tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
+    rm stable.tar.gz
+    _VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
+    echo "Upgrade to version $_VERSION complete"
+  fi
+  su - pi -c "cd /home/pi/headless-stable && forever start headless.js"
+fi
+```
+
+Cleanup. Clear history, shutdown and power off.
+
+```sh
+cd ..
+rm -Rf tmp
+cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
+```
+
+Clone the disk, compress and release.
+
+```sh
+sudo dd bs=1m if=/dev/disk<n> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
+zip -9 pihead_latest.zip `date +%Y-%m-%d`-wheezy-raspbian-pihead.img
+```
