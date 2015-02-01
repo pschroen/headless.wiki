@@ -11,8 +11,7 @@ SSH into the RPi as `pi` and change to `root`. Change to your `i18n` locale, upd
 
 ```sh
 sudo su
-export LANGUAGE=en_CA.UTF-8
-export LANG=$LANGUAGE
+export LANG=en_CA.UTF-8
 sed -i "s/^en_GB.UTF-8 UTF-8/# en_GB.UTF-8 UTF-8/" /etc/locale.gen
 sed -i "s/^# $LANG UTF-8/$LANG UTF-8/" /etc/locale.gen
 locale-gen
@@ -64,7 +63,8 @@ wget https://github.com/pschroen/headless/archive/stable.tar.gz
 tar xvzf stable.tar.gz
 rm stable.tar.gz
 cd headless-stable
-sed -i '/"phantomjs":/d' package.json
+sed -i "s/^\/\/exports.phantomPath = 'bin\/phantomjs';/exports.phantomPath = '\/usr\/bin\/phantomjs';/" config.js
+sed -i "/\"phantomjs\":/d" package.json
 npm install
 sudo npm install -g forever
 ```
