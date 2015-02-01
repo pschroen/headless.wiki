@@ -1,11 +1,17 @@
 ***
 
-The minimal version is based on [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/), and is the version released as the [PiHead image](https://headless.io/) binary download.
+The minimal version is based on [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/), and is the version released as the official [PiHead image](https://headless.io/) binary download.
 
 
 ## Installation
 
-The steps below are mostly the same as the [[PiHead]] steps, with some additional steps to make it more like a normal Raspbian image (but with all the [benefits](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/) of using [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s version). Download the [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/), and follow the [Raspberry Pi Documentation](http://www.raspberrypi.org/documentation/installation/installing-images/README.md) image installation guides.
+The steps below are mostly the same as the [[PiHead]] steps, with some additional steps to make it more like a normal Raspbian image (but with all the [benefits](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/) of using [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s version). Download the [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/), and write the image to your SD card.
+
+*For OS X, note the RAW disk device `rdisk` is much quicker.*
+
+```sh
+sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
+```
 
 SSH into the RPi as **`root`**. The **root password** is `raspberry`. Set `hostname` and your `i18n` locale.
 
@@ -60,7 +66,7 @@ which phantomjs
 phantomjs -v
 ```
 
-Cleanup. Add `pi` user, clear history, change to the `pi` user and disable `root` login.
+Cleanup. Add `pi` user, clear history, change to the `pi` user, and disable `root` login.
 
 ```sh
 apt-get clean
@@ -135,6 +141,7 @@ cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 Clone the disk, compress and release.
 
 ```sh
-sudo dd bs=1m if=/dev/disk<n> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
+sudo fdisk -l /dev/sdb
+sudo dd bs=512 if=/dev/sdb count=<end block+1> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
 zip -9 pihead_latest.zip `date +%Y-%m-%d`-wheezy-raspbian-pihead.img
 ```
