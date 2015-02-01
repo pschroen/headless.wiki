@@ -1,13 +1,19 @@
 ***
 
-Below you'll find all the steps to build the [PiHead image](https://headless.io/). Many of these steps are useful for other platforms and devices as well. :)
+Below you'll find steps to build a PiHead image based on the normal [Raspbian image](http://www.raspberrypi.org/downloads/). Many of these steps are useful for other platforms and devices as well. :)
 
 
 ## Installation
 
-Download the [Raspbian image](http://www.raspberrypi.org/downloads/), and follow the [Raspberry Pi Documentation](http://www.raspberrypi.org/documentation/installation/installing-images/README.md) image installation guides.
+Download the [Raspbian image](http://www.raspberrypi.org/downloads/), and write the image to your SD card.
 
-SSH into the RPi as `pi` and change to `root`. Change to your `i18n` locale, update and upgrade.
+*For OS X, note the RAW disk device `rdisk` is much quicker.*
+
+```sh
+sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
+```
+
+SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, update and upgrade.
 
 ```sh
 sudo su
@@ -112,6 +118,7 @@ cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 Clone the disk, compress and release.
 
 ```sh
-sudo dd bs=1m if=/dev/disk<n> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
+sudo fdisk -l /dev/sdb
+sudo dd bs=512 if=/dev/sdb count=<end block+1> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
 zip -9 pihead_latest.zip `date +%Y-%m-%d`-wheezy-raspbian-pihead.img
 ```
