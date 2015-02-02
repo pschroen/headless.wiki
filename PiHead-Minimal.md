@@ -74,7 +74,7 @@ apt-get autoremove
 adduser pi --disabled-password --gecos ""
 echo "pi:raspberry"|chpasswd
 usermod -G pi,adm,dialout,cdrom,sudo,audio,video,plugdev,games,users,netdev pi
-cat /dev/null > ~/.bash_history && history -c && su pi
+dmesg -c && history -c && su pi
 sudo passwd -l root
 ```
 
