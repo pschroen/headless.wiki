@@ -59,7 +59,7 @@ Cleanup. Clear history, exit `root` and drop back to the `pi` user.
 ```sh
 apt-get clean
 apt-get autoremove
-cat /dev/null > ~/.bash_history && history -c && exit
+dmesg -c && history -c && exit
 ```
 
 Install Headless.
