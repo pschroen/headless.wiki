@@ -111,7 +111,7 @@ if [ "$_IP" ]; then
   _TZ=$(/usr/bin/curl -s -L -k https://headless.io/timezone) || true
   printf "Setting Time Zone to %s\n" "$_TZ"
   echo "$_TZ" > /etc/timezone
-  dpkg-reconfigure -f noninteractive tzdata
+  /usr/sbin/dpkg-reconfigure -f noninteractive tzdata
   cd /home/pi/headless-stable
   _UPGRADE=$(/usr/bin/curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
     /usr/bin/node -pe "\
