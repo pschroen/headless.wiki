@@ -46,9 +46,9 @@ wget http://nodejs.org/dist/v0.10.28/node-v0.10.28-linux-arm-pi.tar.gz
 tar xvzf node-v0.10.28-linux-arm-pi.tar.gz
 mkdir -p /opt/node
 mv node-v0.10.28-linux-arm-pi/* /opt/node
-rm -Rf node-v0.10.28-linux-arm-pi*
-ln -sf /opt/node/bin/node /usr/bin/node
-ln -sf /opt/node/bin/npm /usr/bin/npm
+rm -r node-v0.10.28-linux-arm-pi*
+ln -s /opt/node/bin/node /usr/bin/node
+ln -s /opt/node/bin/npm /usr/bin/npm
 which node
 which npm
 node -v
@@ -61,7 +61,7 @@ Install PhantomJS.
 mkdir -p /opt/phantomjs/bin
 wget https://github.com/piksel/phantomjs-raspberrypi/raw/master/bin/phantomjs -P /opt/phantomjs/bin/
 chmod +x /opt/phantomjs/bin/phantomjs
-ln -sf /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
+ln -s /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
 which phantomjs
 phantomjs -v
 ```
@@ -70,11 +70,11 @@ Cleanup. Add `pi` user, clear history, change to the `pi` user, and disable `roo
 
 ```sh
 apt-get clean
-apt-get autoremove
+apt-get -y autoremove
 adduser pi --disabled-password --gecos ""
 echo "pi:raspberry"|chpasswd
 usermod -G pi,adm,dialout,cdrom,sudo,audio,video,plugdev,games,users,netdev pi
-dmesg -c && history -c && su pi
+dmesg -C && history -c && su pi
 sudo passwd -l root
 ```
 
@@ -99,6 +99,10 @@ sudo nano /etc/rc.local
 ```
 
 ```sh
+# Give the network interface some time to obtain an IP address
+echo "\nWaiting 20 seconds for IP address..."
+sleep 20
+
 # Print the IP address
 _IP=$(hostname -I) || true
 if [ "$_IP" ]; then
@@ -135,7 +139,7 @@ Cleanup. Clear history, shutdown and power off.
 ```sh
 cd ..
 rm -Rf tmp
-cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
+history -c && sudo shutdown now && exit
 ```
 
 Clone the disk, compress and release.
