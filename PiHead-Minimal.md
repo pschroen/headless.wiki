@@ -13,7 +13,21 @@ The steps below are mostly the same as the [[PiHead]] steps, with some additiona
 sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
 ```
 
-SSH into the RPi as **`root`**. The **root password** is `raspberry`. Set `hostname` and your `i18n` locale.
+SSH into the RPi as **`root`**. The **root password** is `raspberry`. Remove the `Linux Swap` partition and reboot.
+
+```sh
+sed -i "/\/dev\/mmcblk0p3/d" /etc/fstab
+fdisk /dev/mmcblk0 <<EOF
+p
+d
+3
+p
+w
+EOF
+reboot
+```
+
+Log back into the RPi, set `hostname` and your `i18n` locale.
 
 ```sh
 export HOSTNAME=raspberrypi
