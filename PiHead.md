@@ -34,9 +34,9 @@ wget http://nodejs.org/dist/v0.10.28/node-v0.10.28-linux-arm-pi.tar.gz
 tar xvzf node-v0.10.28-linux-arm-pi.tar.gz
 mkdir -p /opt/node
 mv node-v0.10.28-linux-arm-pi/* /opt/node
-rm -Rf node-v0.10.28-linux-arm-pi*
-ln -sf /opt/node/bin/node /usr/bin/node
-ln -sf /opt/node/bin/npm /usr/bin/npm
+rm -r node-v0.10.28-linux-arm-pi*
+ln -s /opt/node/bin/node /usr/bin/node
+ln -s /opt/node/bin/npm /usr/bin/npm
 which node
 which npm
 node -v
@@ -49,7 +49,7 @@ Install PhantomJS.
 mkdir -p /opt/phantomjs/bin
 wget https://github.com/piksel/phantomjs-raspberrypi/raw/master/bin/phantomjs -P /opt/phantomjs/bin/
 chmod +x /opt/phantomjs/bin/phantomjs
-ln -sf /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
+ln -s /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
 which phantomjs
 phantomjs -v
 ```
@@ -58,8 +58,8 @@ Cleanup. Clear history, exit `root` and drop back to the `pi` user.
 
 ```sh
 apt-get clean
-apt-get autoremove
-dmesg -c && history -c && exit
+apt-get -y autoremove
+dmesg -C && history -c && exit
 ```
 
 Install Headless.
@@ -112,7 +112,7 @@ Cleanup. Clear history, shutdown and power off.
 ```sh
 cd ..
 rm -Rf tmp
-cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
+history -c && sudo shutdown now && exit
 ```
 
 Clone the disk, compress and release.
