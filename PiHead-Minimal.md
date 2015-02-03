@@ -138,7 +138,7 @@ Cleanup. Clear history, shutdown and power off.
 
 ```sh
 cd ..
-rm -Rf tmp
+rm -r tmp
 history -c && sudo shutdown now && exit
 ```
 
