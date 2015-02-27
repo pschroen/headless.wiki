@@ -29,8 +29,10 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 ##### v0.2.x:
 
 * WebRTC support
+* W3C Network Service Discovery
 * Multiple probes per user
 
 ##### v0.3.x:
 
 * WebGL interface
+* Phone interface
