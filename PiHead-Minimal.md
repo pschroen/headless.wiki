@@ -88,7 +88,7 @@ apt-get -y autoremove
 adduser pi --disabled-password --gecos ""
 echo "pi:raspberry"|chpasswd
 usermod -G pi,adm,dialout,cdrom,sudo,audio,video,plugdev,games,users,netdev pi
-dmesg -C && history -c && su pi
+dmesg -C && cat /dev/null > ~/.bash_history && history -c && su pi
 sudo passwd -l root
 ```
 
@@ -100,7 +100,7 @@ wget https://github.com/pschroen/headless/archive/stable.tar.gz
 tar xvzf stable.tar.gz
 rm stable.tar.gz
 cd headless-stable
-sed -i "s/^\/\/exports.phantomPath = 'bin\/phantomjs';/exports.phantomPath = '\/usr\/bin\/phantomjs';/" config.js
+sed -i "s/^\/\/exports.phantomjs = 'bin\/phantomjs';/exports.phantomjs = '\/usr\/bin\/phantomjs';/" config.js
 sed -i "/\"phantomjs\":/d" package.json
 npm install
 sudo npm install -g forever
@@ -153,7 +153,7 @@ Cleanup. Clear history, shutdown and power off.
 ```sh
 cd ..
 rm -r tmp
-history -c && sudo shutdown now && exit
+cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 ```
 
 Clone the disk, compress and release.
