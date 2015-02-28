@@ -50,7 +50,7 @@ apt-key add raspberrypi.gpg.key
 rm raspberrypi.gpg.key
 apt-get update
 apt-get -y upgrade
-apt-get -y install sudo python build-essential fontconfig raspi-config keyboard-configuration
+apt-get -y install sudo python build-essential fontconfig raspi-config keyboard-configuration git-core
 ```
 
 Install Node.js.
