@@ -112,6 +112,7 @@ Cleanup. Clear history, shutdown and power off.
 ```sh
 cd ..
 rm -r tmp
+sudo rm /etc/udev/rules.d/70-persistent-net.rules
 cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 ```
 
