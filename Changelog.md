@@ -4,7 +4,7 @@
 
 * Shell dependancies
 
-### Version 0.1.2 - Released 2015-02-27
+### Version 0.1.2 - Released 2015-03-01
 
 * Stream support
 * Git `sparsecheckout` for shell scripts
