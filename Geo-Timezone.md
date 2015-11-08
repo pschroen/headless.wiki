@@ -19,7 +19,7 @@ Note that this script will only return a result for a WAN IP address. If you're 
 /**
  * Headless Geo Timezone.
  *
- * @author   Patrick Schroen <ps@ufotechnologies.com>
+ * @author   Patrick Schroen / https://github.com/pschroen
  * @license  MIT Licensed
  */
 
