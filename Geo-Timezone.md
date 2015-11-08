@@ -7,6 +7,8 @@ Returns the IANA Time Zone in `text/plain` of the remote connection's IP address
 ```sh
 curl -O -L http://geolite.maxmind.com/download/geoip/database/GeoLite2-City.mmdb.gz
 gunzip GeoLite2-City.mmdb.gz
+mkdir mmdb
+mv GeoLite2-City.mmdb mmdb/
 npm install maxmind-db-reader@0.0.2
 npm start
 ```
