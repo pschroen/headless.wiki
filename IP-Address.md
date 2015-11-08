@@ -8,7 +8,7 @@ A very simple script that returns the IP address in `text/plain` of the remote c
 /**
  * Headless IP Address.
  *
- * @author   Patrick Schroen <ps@ufotechnologies.com>
+ * @author   Patrick Schroen / https://github.com/pschroen
  * @license  MIT Licensed
  */
 
