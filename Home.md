@@ -9,7 +9,6 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 * [[Endpoints]]
 * [[Updating]]
 * [[Contributing]]
-* [[Changelog]]
 
 ## Roadmap
 
@@ -36,3 +35,7 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 
 * WebGL interface
 * Phone interface
+
+## Changelog
+
+* [Releases](https://github.com/pschroen/headless/releases)
