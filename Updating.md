@@ -10,6 +10,7 @@ Just overwrite the contents of your install with all the files from the reposito
 curl -O -L https://github.com/pschroen/headless/archive/stable.zip
 unzip -o stable.zip
 cd headless-stable
+npm install
 npm start
 ```
 
@@ -21,6 +22,7 @@ If you've modified `config.js` or `shell/config.json` then the process for updat
 curl -O -L https://github.com/pschroen/headless/archive/stable.zip
 unzip -o stable.zip -x *config.js *shell/config.json
 cd headless-stable
+npm install
 npm start
 ```
 
@@ -40,6 +42,7 @@ if [ "$UPGRADE" = "true" ]; then
     curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
     tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
     rm stable.tar.gz
+    npm install
     VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
     echo "Upgrade to version $VERSION complete"
 fi
