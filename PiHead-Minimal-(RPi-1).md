@@ -1,6 +1,6 @@
 ***
 
-The minimal version is based on [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/), and is the version released as the official [PiHead image](https://headless.io/) binary download.
+The minimal version for the Raspberry Pi 1 was based on [darkbasic](http://www.linuxsystems.it/author/darkbasic/)'s [minimal image](http://www.linuxsystems.it/raspbian-wheezy-armhf-raspberry-pi-minimal-image/).
 
 
 ## Installation
