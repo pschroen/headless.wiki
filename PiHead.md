@@ -72,7 +72,7 @@ cd headless-stable
 sed -i "s/^\/\/exports.phantomjs = 'bin\/phantomjs';/exports.phantomjs = '\/usr\/bin\/phantomjs';/" config.js
 sed -i "/\"phantomjs\":/d" package.json
 npm install
-sudo npm install -g forever
+sudo npm -g install forever
 ```
 
 On boot automatically set Time Zone, upgrade Headless if a newer stable version is available and run Headless forever. Add the following to `/etc/rc.local` before the final `exit 0`.
@@ -100,6 +100,7 @@ if [ "$_IP" ]; then
     curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
     tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
     rm stable.tar.gz
+    npm install
     _VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
     echo "Upgrade to version $_VERSION complete"
   fi
