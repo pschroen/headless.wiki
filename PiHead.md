@@ -83,29 +83,27 @@ sudo nano /etc/rc.local
 
 ```sh
 # Headless
-if [ "$_IP" ]; then
-  echo "\nStarting Headless..."
-  _TZ=$(curl -s -L -k https://headless.io/timezone) || true
-  printf "Setting Time Zone to %s\n" "$_TZ"
-  echo "$_TZ" > /etc/timezone
-  dpkg-reconfigure -f noninteractive tzdata
-  cd /home/pi/headless-stable
-  _UPGRADE=$(curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
-    node -pe "\
-    parseInt(JSON.parse(require('fs').readFileSync('/dev/stdin').toString()).version.replace(/\./g,''),10)>\
-    parseInt(JSON.parse(require('fs').readFileSync('package.json').toString()).version.replace(/\./g,''),10)\
-    ")
-  if [ "$_UPGRADE" = "true" ]; then
-    echo "Upgrading to latest stable..."
-    curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
-    tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
-    rm stable.tar.gz
-    npm install
-    _VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
-    echo "Upgrade to version $_VERSION complete"
-  fi
-  su - pi -c "cd /home/pi/headless-stable && forever start headless.js"
+echo "\nStarting Headless..."
+_TZ=$(curl -s -L -k https://headless.io/timezone) || true
+printf "Setting Time Zone to %s\n" "$_TZ"
+echo "$_TZ" > /etc/timezone
+dpkg-reconfigure -f noninteractive tzdata
+cd /home/pi/headless-stable
+_UPGRADE=$(curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
+  node -pe "\
+  parseInt(JSON.parse(require('fs').readFileSync('/dev/stdin').toString()).version.replace(/\./g,''),10)>\
+  parseInt(JSON.parse(require('fs').readFileSync('package.json').toString()).version.replace(/\./g,''),10)\
+  ")
+if [ "$_UPGRADE" = "true" ]; then
+  echo "Upgrading to latest stable..."
+  curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
+  tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
+  rm stable.tar.gz
+  npm install
+  _VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
+  echo "Upgrade to version $_VERSION complete"
 fi
+su - pi -c "cd /home/pi/headless-stable && forever start headless.js"
 ```
 
 Cleanup. Clear history, shutdown and power off.
