@@ -9,6 +9,7 @@ Just overwrite the contents of your install with all the files from the reposito
 ```sh
 curl -O -L https://github.com/pschroen/headless/archive/stable.zip
 unzip -o stable.zip
+rm stable.zip
 cd headless-stable
 npm install
 npm start
@@ -21,6 +22,7 @@ If you've modified `config.js` or `shell/config.json` then the process for updat
 ```sh
 curl -O -L https://github.com/pschroen/headless/archive/stable.zip
 unzip -o stable.zip -x *config.js *shell/config.json
+rm stable.zip
 cd headless-stable
 npm install
 npm start
