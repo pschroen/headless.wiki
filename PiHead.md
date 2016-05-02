@@ -13,7 +13,7 @@ Download the [Raspbian Jessie Lite image](https://www.raspberrypi.org/downloads/
 sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
 ```
 
-SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, update, upgrade and install dependencies.
+SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, US keyboard, update, upgrade and install dependencies.
 
 ```sh
 sudo su
@@ -23,6 +23,7 @@ sed -i "s/^# $LANG UTF-8/$LANG UTF-8/" /etc/locale.gen
 locale-gen
 echo LANG=$LANG > /etc/default/locale
 update-locale
+sed -i "s/^XKBLAYOUT=\"gb\"/XKBLAYOUT=\"us\"/" /etc/default/keyboard
 apt-get update
 apt-get -y upgrade
 apt-get -y install fontconfig
