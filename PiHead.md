@@ -1,11 +1,11 @@
 ***
 
-Below you'll find steps to build a PiHead image based on the normal [Raspbian image](http://www.raspberrypi.org/downloads/). Many of these steps are useful for other platforms and devices as well. :)
+Below you'll find steps to build a PiHead image based on the Minimal image [Raspbian Jessie Lite](https://www.raspberrypi.org/downloads/raspbian/). Many of these steps are useful for other platforms and devices as well. :)
 
 
 ## Installation
 
-Download the [Raspbian image](http://www.raspberrypi.org/downloads/), and write the image to your SD card.
+Download the [Raspbian Jessie Lite image](https://www.raspberrypi.org/downloads/raspbian/), and write the image to your SD card.
 
 *For OS X, note the RAW disk device `rdisk` is much quicker.*
 
@@ -13,7 +13,7 @@ Download the [Raspbian image](http://www.raspberrypi.org/downloads/), and write 
 sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
 ```
 
-SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, update and upgrade.
+SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, update, upgrade and install dependencies.
 
 ```sh
 sudo su
@@ -25,6 +25,7 @@ echo LANG=$LANG > /etc/default/locale
 update-locale
 apt-get update
 apt-get -y upgrade
+apt-get -y install fontconfig
 ```
 
 Install Node.js.
@@ -106,19 +107,24 @@ fi
 su - pi -c "cd /home/pi/headless-stable && forever start headless.js"
 ```
 
+List the partition tables, make note of the last `End` block.
+
+```sh
+sudo fdisk -l
+```
+
 Cleanup. Clear history, shutdown and power off.
 
 ```sh
 cd ..
 rm -r tmp
-sudo rm /etc/udev/rules.d/70-persistent-net.rules
+sudo rm /lib/udev/rules.d/75-persistent-net-generator.rules
 cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 ```
 
-Clone the disk, compress and release.
+Clone the disk with the last `End` block plus one (+1), compress and release.
 
 ```sh
-sudo fdisk -l /dev/sdb
-sudo dd bs=512 if=/dev/sdb count=<end block+1> of=`date +%Y-%m-%d`-wheezy-raspbian-pihead.img
-zip -9 pihead_latest.zip `date +%Y-%m-%d`-wheezy-raspbian-pihead.img
+sudo dd bs=512 if=/dev/rdisk<n> count=<end block+1> of=`date +%Y-%m-%d`-raspbian-jessie-pihead.img
+zip -9 pihead_latest.zip `date +%Y-%m-%d`-raspbian-jessie-pihead.img
 ```
