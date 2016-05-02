@@ -13,7 +13,7 @@ Download the [Raspbian Jessie Lite image](https://www.raspberrypi.org/downloads/
 sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
 ```
 
-SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, US keyboard, update, upgrade and install dependencies.
+SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, US keyboard, update, upgrade, install dependencies, and [rpi-update](https://github.com/Hexxeh/rpi-update).
 
 ```sh
 sudo su
@@ -26,7 +26,7 @@ update-locale
 sed -i "s/^XKBLAYOUT=\"gb\"/XKBLAYOUT=\"us\"/" /etc/default/keyboard
 apt-get update
 apt-get -y upgrade
-apt-get -y install fontconfig
+apt-get -y install fontconfig rpi-update
 ```
 
 Install Node.js.
