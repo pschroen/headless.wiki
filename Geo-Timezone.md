@@ -13,7 +13,7 @@ npm install maxmind-db-reader@0.0.2
 npm start
 ```
 
-Note that this script will only return a result for a WAN IP address. If you're running the script from your LAN it will return an empty `200 text/plain`.
+Note this script will only return a result for a WAN IP address. If you're running the script from your LAN, or the IP address cannot be found it will return `Etc/UTC`.
 
 ```js
 /**
@@ -23,10 +23,9 @@ Note that this script will only return a result for a WAN IP address. If you're 
  * @license  MIT Licensed
  */
 
-/*jshint
- strict:true, eqeqeq:true, newcap:false, multistr:true, expr:true,
- loopfunc:true, shadow:true, node:true, phantom:true, indent:4
-*/
+/* jshint strict:true, eqeqeq:true, newcap:false, multistr:true, expr:true, loopfunc:true, shadow:true, node:true, phantom:true, indent:4 */
+/* globals shell */
+"use strict";
 
 var utils = require(shell.path+'/modules/utils'),
     Script = utils.Script(module.id, "Geo Timezone");
@@ -41,12 +40,11 @@ var mmdbreader = require('maxmind-db-reader');
  * @param    {undefined|initCallback} [callback]
  */
 function init(probe, callback) {
-    "use strict";
     var payload = probe.payload;
     probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+payload.remoteAddress);
     var cities = new mmdbreader(shell.path+'/mmdb/GeoLite2-City.mmdb'),
         geodata = cities.getGeoData(payload.remoteAddress);
-    callback(geodata ? geodata.location.time_zone : '', 'text/plain');
+    callback(geodata ? geodata.location.time_zone : 'Etc/UTC', 'text/plain');
 }
 Script.prototype.init = init;
 
