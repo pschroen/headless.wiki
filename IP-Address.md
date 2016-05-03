@@ -12,10 +12,9 @@ A very simple script that returns the IP address in `text/plain` of the remote c
  * @license  MIT Licensed
  */
 
-/*jshint
- strict:true, eqeqeq:true, newcap:false, multistr:true, expr:true,
- loopfunc:true, shadow:true, node:true, phantom:true, indent:4
-*/
+/* jshint strict:true, eqeqeq:true, newcap:false, multistr:true, expr:true, loopfunc:true, shadow:true, node:true, phantom:true, indent:4 */
+/* globals shell */
+"use strict";
 
 var utils = require(shell.path+'/modules/utils'),
     Script = utils.Script(module.id, "IP Address");
@@ -27,7 +26,6 @@ var utils = require(shell.path+'/modules/utils'),
  * @param    {undefined|initCallback} [callback]
  */
 function init(probe, callback) {
-    "use strict";
     var payload = probe.payload;
     probe.log(exports.name);
     callback(payload.remoteAddress, 'text/plain');
