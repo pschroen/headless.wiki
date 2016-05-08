@@ -6,8 +6,9 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 
 * [Website](https://headless.io/)
 * [Shell scripts](https://github.com/pschroen/shell)
-* [[Endpoints]]
+* [[Webhooks]]
 * [[Updating]]
+* [[Server configuration]]
 * [[Motherless configuration]]
 * [[Contributing]]
 
@@ -20,7 +21,7 @@ Headless is a web 3.0 framework for managing Internet connected devices and scri
 * RPi image
 * Test scripts
 * Build scripts
-* Shell dependancies
+* Shell dependencies
 * Git commit interface
 * Search and replace interface
 * Improved browser and mobile support
