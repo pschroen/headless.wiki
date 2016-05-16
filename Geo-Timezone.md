@@ -37,13 +37,13 @@ var mmdbreader = require('maxmind-db-reader');
  * Initialize.
  *
  * @param    {Probe} probe Instance
+ * @param    {undefined|Object} [load] Payload
  * @param    {undefined|initCallback} [callback]
  */
-function init(probe, callback) {
-    var payload = probe.payload;
-    probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+payload.remoteAddress);
+function init(probe, load, callback) {
+    probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+load.remoteAddress);
     var cities = new mmdbreader(shell.path+'/mmdb/GeoLite2-City.mmdb'),
-        geodata = cities.getGeoData(payload.remoteAddress);
+        geodata = cities.getGeoData(load.remoteAddress);
     probe.log("["+exports.id+"] Geo data: "+JSON.stringify(geodata));
     callback(geodata && geodata.location.time_zone ? geodata.location.time_zone : 'Etc/UTC', 'text/plain');
 }
