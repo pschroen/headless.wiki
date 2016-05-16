@@ -27,7 +27,7 @@ var utils = require(shell.path+'/modules/utils'),
  * @param    {undefined|initCallback} [callback]
  */
 function init(probe, load, callback) {
-    probe.log("["+exports.id+"] "+exports.name);
+    probe.log("["+exports.id+"] Loading "+exports.name);
     callback(load.remoteAddress, 'text/plain');
 }
 Script.prototype.init = init;
