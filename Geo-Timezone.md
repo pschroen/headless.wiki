@@ -13,7 +13,7 @@ npm install maxmind-db-reader@0.0.2
 npm start
 ```
 
-Note this script will only return a result for a WAN IP address. If you're running the script from your LAN, or the IP address cannot be found it will return `Etc/UTC`.
+Note this script will only return a result for a WAN IP address. If you're running the script from your LAN, or the time zone for the IP address cannot be found it will return `Etc/UTC`.
 
 ```js
 /**
@@ -44,7 +44,8 @@ function init(probe, callback) {
     probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+payload.remoteAddress);
     var cities = new mmdbreader(shell.path+'/mmdb/GeoLite2-City.mmdb'),
         geodata = cities.getGeoData(payload.remoteAddress);
-    callback(geodata ? geodata.location.time_zone : 'Etc/UTC', 'text/plain');
+    probe.log("["+exports.id+"] Geo data: "+JSON.stringify(geodata));
+    callback(geodata && geodata.location.time_zone ? geodata.location.time_zone : 'Etc/UTC', 'text/plain');
 }
 Script.prototype.init = init;
 
