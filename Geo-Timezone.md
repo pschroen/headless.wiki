@@ -41,7 +41,7 @@ var mmdbreader = require('maxmind-db-reader');
  * @param    {undefined|initCallback} [callback]
  */
 function init(probe, load, callback) {
-    probe.log("["+exports.id+"] Loading "+exports.name+" and searching for "+load.remoteAddress);
+    probe.log("["+exports.id+"] Loading "+exports.name+" and looking up "+load.remoteAddress);
     var cities = new mmdbreader(shell.path+'/mmdb/GeoLite2-City.mmdb'),
         geodata = cities.getGeoData(load.remoteAddress);
     probe.log("["+exports.id+"] Geo data: "+JSON.stringify(geodata));
