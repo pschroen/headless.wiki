@@ -28,7 +28,7 @@ dpkg-reconfigure -f noninteractive tzdata
 sed -i "s/^XKBLAYOUT=\"gb\"/XKBLAYOUT=\"us\"/" /etc/default/keyboard
 apt-get update
 apt-get -y upgrade
-apt-get -y install fontconfig rpi-update
+apt-get -y install fontconfig rpi-update git-core
 ```
 
 Install Node.js.
