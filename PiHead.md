@@ -53,9 +53,6 @@ Install Headless.
 mkdir /opt/headless
 curl -sL https://github.com/pschroen/headless/archive/stable.tar.gz | tar -zxv -C /opt/headless/ --strip=1
 cd /opt/headless
-sed -i "s/^\/\/exports.phantomjs = 'bin\/phantomjs';/exports.phantomjs = '\/usr\/local\/bin\/phantomjs';/" config.js
-sed -i "/\"phantomjs\":/d" package.json
-sed -i "s/^    #sed -i \"\/\\\"phantomjs\\\":\/d\" package.json/    sed -i \"\/\\\"phantomjs\\\":\/d\" package.json/" upgrade.sh
 npm install
 useradd --system headless
 sed -i "s/^#ExecStartPre=\/bin\/sh upgrade.sh/ExecStartPre=\/bin\/sh upgrade.sh/" headless.service
