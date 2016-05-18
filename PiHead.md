@@ -13,7 +13,7 @@ Download the [Raspbian Jessie Lite image](https://www.raspberrypi.org/downloads/
 sudo dd bs=1m if=path_of_your_image.img of=/dev/rdisk<n>
 ```
 
-SSH into the RPi as `pi` and change to `root`. Set your `i18n` locale, US keyboard, update, upgrade, install dependencies, and [rpi-update](https://github.com/Hexxeh/rpi-update).
+SSH into your RPi as `pi` and change to `root`. Set your locale, time zone, US keyboard, update, upgrade, install dependencies, and [rpi-update](https://github.com/Hexxeh/rpi-update).
 
 ```sh
 sudo su
@@ -23,6 +23,8 @@ sed -i "s/^# $LANG UTF-8/$LANG UTF-8/" /etc/locale.gen
 locale-gen
 echo LANG=$LANG > /etc/default/locale
 update-locale
+echo $(curl -sLk https://headless.io/timezone) > /etc/timezone
+dpkg-reconfigure -f noninteractive tzdata
 sed -i "s/^XKBLAYOUT=\"gb\"/XKBLAYOUT=\"us\"/" /etc/default/keyboard
 apt-get update
 apt-get -y upgrade
@@ -32,15 +34,7 @@ apt-get -y install fontconfig rpi-update
 Install Node.js.
 
 ```sh
-wget http://nodejs.org/dist/v0.10.28/node-v0.10.28-linux-arm-pi.tar.gz
-tar xvzf node-v0.10.28-linux-arm-pi.tar.gz
-mkdir -p /opt/node
-mv node-v0.10.28-linux-arm-pi/* /opt/node
-rm -r node-v0.10.28-linux-arm-pi*
-ln -s /opt/node/bin/node /usr/bin/node
-ln -s /opt/node/bin/npm /usr/bin/npm
-which node
-which npm
+curl -sL https://nodejs.org/dist/v4.4.4/node-v4.4.4-linux-armv7l.tar.xz | tar -Jxv -C /usr/local/ --strip=1
 node -v
 npm -v
 ```
@@ -48,78 +42,41 @@ npm -v
 Install PhantomJS.
 
 ```sh
-mkdir -p /opt/phantomjs/bin
-wget https://github.com/piksel/phantomjs-raspberrypi/raw/master/bin/phantomjs -P /opt/phantomjs/bin/
-chmod +x /opt/phantomjs/bin/phantomjs
-ln -s /opt/phantomjs/bin/phantomjs /usr/bin/phantomjs
-which phantomjs
+wget https://github.com/piksel/phantomjs-raspberrypi/raw/master/bin/phantomjs -P /usr/local/bin/
+chmod +x /usr/local/bin/phantomjs
 phantomjs -v
-```
-
-Cleanup. Clear history, exit `root` and drop back to the `pi` user.
-
-```sh
-apt-get clean
-apt-get -y autoremove
-dmesg -C && cat /dev/null > ~/.bash_history && history -c && exit
 ```
 
 Install Headless.
 
 ```sh
-wget https://github.com/pschroen/headless/archive/stable.tar.gz
-tar xvzf stable.tar.gz
-rm stable.tar.gz
-cd headless-stable
-sed -i "s/^\/\/exports.phantomjs = 'bin\/phantomjs';/exports.phantomjs = '\/usr\/bin\/phantomjs';/" config.js
+mkdir /opt/headless
+curl -sL https://github.com/pschroen/headless/archive/stable.tar.gz | tar -zxv -C /opt/headless/ --strip=1
+cd /opt/headless
+sed -i "s/^\/\/exports.phantomjs = 'bin\/phantomjs';/exports.phantomjs = '\/usr\/local\/bin\/phantomjs';/" config.js
 sed -i "/\"phantomjs\":/d" package.json
+sed -i "s/^    #sed -i \"\/\\\"phantomjs\\\":\/d\" package.json/    sed -i \"\/\\\"phantomjs\\\":\/d\" package.json/" upgrade.sh
 npm install
-sudo npm -g install forever
-```
-
-On boot automatically set Time Zone, upgrade Headless if a newer stable version is available and run Headless forever. Add the following to `/etc/rc.local` before the final `exit 0`.
-
-```sh
-sudo nano /etc/rc.local
-```
-
-```sh
-# Headless
-echo "\nStarting Headless..."
-_TZ=$(curl -s -L -k https://headless.io/timezone) || true
-printf "Setting Time Zone to %s\n" "$_TZ"
-echo "$_TZ" > /etc/timezone
-dpkg-reconfigure -f noninteractive tzdata
-cd /home/pi/headless-stable
-_UPGRADE=$(curl -s -L -k https://github.com/pschroen/headless/raw/stable/package.json|\
-  node -pe "\
-  parseInt(JSON.parse(require('fs').readFileSync('/dev/stdin').toString()).version.replace(/\./g,''),10)>\
-  parseInt(JSON.parse(require('fs').readFileSync('package.json').toString()).version.replace(/\./g,''),10)\
-  ")
-if [ "$_UPGRADE" = "true" ]; then
-  echo "Upgrading to latest stable..."
-  curl -s -O -L -k https://github.com/pschroen/headless/archive/stable.tar.gz
-  tar xzf stable.tar.gz --overwrite --strip=1 --exclude='config.js' --exclude='shell/config.json'
-  rm stable.tar.gz
-  npm install
-  _VERSION=$(node -pe "JSON.parse(require('fs').readFileSync('package.json').toString()).version")
-  echo "Upgrade to version $_VERSION complete"
-fi
-su - pi -c "cd /home/pi/headless-stable && forever start headless.js"
+useradd --system headless
+sed -i "s/^#ExecStartPre=\/bin\/sh upgrade.sh/ExecStartPre=\/bin\/sh upgrade.sh/" headless.service
+mv headless.service /etc/systemd/system/headless.service
+chown -R headless:headless .
+systemctl enable headless
 ```
 
 List the partition tables, make note of the last `End` block.
 
 ```sh
-sudo fdisk -l
+fdisk -l
 ```
 
 Cleanup. Clear history, shutdown and power off.
 
 ```sh
-cd ..
-rm -r tmp
-sudo rm /lib/udev/rules.d/75-persistent-net-generator.rules
+apt-get -y autoremove
+apt-get clean
+rm /lib/udev/rules.d/75-persistent-net-generator.rules
+dmesg -C && cat /dev/null > ~/.bash_history && history -c && exit
 cat /dev/null > ~/.bash_history && history -c && sudo shutdown now && exit
 ```
 
